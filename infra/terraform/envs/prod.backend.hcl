@@ -1,5 +1,8 @@
 # =====================================================================================================
-# envs/prod.backend.hcl: where Terraform keeps the state of the prod main stack
+# envs/prod.backend.hcl: OLD ACCOUNT (438750401181) - SUSPENDED AND UNREACHABLE
+#
+# DEPRECATED: This account (438750401181) is suspended. This file is kept for reference only.
+# Use sky-prod.backend.hcl for the active Sky account (951885766260).
 #
 # What this file does
 #   Names the S3 state bucket (created by ../bootstrap) and the state file main/prod.tfstate.

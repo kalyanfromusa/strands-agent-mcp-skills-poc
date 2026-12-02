@@ -1,5 +1,9 @@
 # =====================================================================================================
-# envs/dev.tfvars: the settings of the dev environment
+# envs/dev.tfvars: the settings of the dev environment (OLD ACCOUNT - 438750401181, SUSPENDED)
+#
+# DEPRECATED: This account (438750401181) is suspended and unreachable. This file is kept for
+# reference only. The active configurations are sky-prod.tfvars and sky-dev.tfvars for account
+# 951885766260 "Sky is the Limit".
 #
 # What this file does
 #   Sets the main stack's variables for dev (see ../variables.tf for what each one means).
@@ -20,6 +24,7 @@
 #   model_id: the Bedrock model (Claude Haiku 4.5 inference profile). Changing it is a one-line edit.
 #   seed_data: load the demo orders after deploying. enable_budget: the optional cost alert (off).
 # =====================================================================================================
+account_id         = "438750401181" # OLD ACCOUNT - SUSPENDED
 environment        = "dev"
 region             = "us-east-1"
 name_prefix        = "shopassist"
