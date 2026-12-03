@@ -23,6 +23,11 @@
 provider "aws" {
   region = var.region
 
+  # SAFETY GUARD: refuse to run if signed into the wrong account. This prevents accidentally
+  # deploying or destroying resources in an unintended account. The account_id variable must be
+  # set (it has no default), forcing explicit confirmation of the target account.
+  allowed_account_ids = [var.account_id]
+
   # Every taggable resource gets these tags without repeating them in each module. The leftover scan
   # after a destroy (scripts/leftovers.py) and Cost Explorer filters rely on them, and the apply role
   # only lets Terraform manage Cognito pools tagged with this project and environment (ABAC, see

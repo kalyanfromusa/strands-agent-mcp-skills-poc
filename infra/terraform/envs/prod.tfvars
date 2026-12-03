@@ -1,5 +1,9 @@
 # =====================================================================================================
-# envs/prod.tfvars: the settings of the prod environment
+# envs/prod.tfvars: the settings of the prod environment (OLD ACCOUNT - 438750401181, SUSPENDED)
+#
+# DEPRECATED: This account (438750401181) is suspended and unreachable. This file is kept for
+# reference only. The active configurations are sky-prod.tfvars and sky-dev.tfvars for account
+# 951885766260 "Sky is the Limit".
 #
 # What this file does
 #   Sets the main stack's variables for prod (see ../variables.tf for what each one means).
@@ -20,6 +24,7 @@
 #   model_id: the Bedrock model (Claude Haiku 4.5 inference profile). Changing it is a one-line edit.
 #   seed_data: load the demo orders after deploying. enable_budget: the optional cost alert (off).
 # =====================================================================================================
+account_id         = "438750401181" # OLD ACCOUNT - SUSPENDED
 environment        = "prod"
 region             = "us-east-1"
 name_prefix        = "shopassist"
@@ -27,8 +32,3 @@ model_id           = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 log_retention_days = 7
 seed_data          = true
 enable_budget      = false
-
-# Account 438750401181 has a Lambda concurrency limit of 10, the minimum AWS keeps unreserved, so no
-# function can reserve any. Raise the account quota (Service Quotas, "Concurrent executions") and set
-# this back to 5 to restore the relay's spend cap.
-chat_relay_reserved_concurrency = null

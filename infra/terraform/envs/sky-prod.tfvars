@@ -1,0 +1,31 @@
+# =====================================================================================================
+# envs/sky-prod.tfvars: the settings for the prod environment in the Sky account (951885766260)
+#
+# What this file does
+#   Sets the main stack's variables for the prod environment in account 951885766260 "Sky is the Limit".
+#
+# Where it fits
+#   Passed with -var-file=envs/sky-prod.tfvars by the pipeline or by hand. Committed to git because
+#   it holds no secrets: secrets come from TF_VAR_* environment variables. This will be the production
+#   target after dev is verified.
+#
+# Step by step
+#   1. Terraform loads the defaults in ../variables.tf.
+#   2. The values below replace them.
+#   3. image_tag is NOT set here: the pipeline passes -var image_tag=<git sha> on every plan/apply.
+#   4. Entra ID sign-in is not switched on here (enable_entra stays false, its default).
+#
+# Key terms
+#   tfvars file: a list of name = value settings for Terraform variables.
+#   Sky account: AWS account ID 951885766260, using SSO profile "sky" for local access.
+#   model_id: the Bedrock model (Claude Haiku 4.5 inference profile). Changing it is a one-line edit.
+#   seed_data: load the demo orders after deploying. enable_budget: the optional cost alert (off).
+# =====================================================================================================
+account_id         = "951885766260"
+environment        = "prod"
+region             = "us-east-1"
+name_prefix        = "shopassist"
+model_id           = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+log_retention_days = 7
+seed_data          = true
+enable_budget      = false

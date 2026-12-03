@@ -32,6 +32,19 @@ variable "region" {
   default     = "us-east-1"
 }
 
+# The AWS account ID this deployment targets. REQUIRED (no default) to force explicit confirmation.
+# The provider's allowed_account_ids check refuses to run if the current AWS credentials are for a
+# different account, preventing accidental deployment to the wrong account.
+variable "account_id" {
+  description = "AWS account ID (12 digits). Must match the account the current credentials are for. Safety guard against deploying to the wrong account."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.account_id))
+    error_message = "account_id must be exactly 12 digits."
+  }
+}
+
 # The short name used at the start of every resource name (e.g. shopassist-prod-orders) and as the
 # project tag. It must match the prefix the platform and bootstrap stacks were created with, because
 # the state bucket name and the ECR repositories are derived from it.
