@@ -1,17 +1,13 @@
 # =====================================================================================================
-# envs/prod.tfvars: the settings of the prod environment (OLD ACCOUNT - 438750401181, SUSPENDED)
-#
-# DEPRECATED: This account (438750401181) is suspended and unreachable. This file is kept for
-# reference only. The active configurations are sky-prod.tfvars and sky-dev.tfvars for account
-# 951885766260 "Sky is the Limit".
+# envs/sky-prod.tfvars: the settings for the prod environment in the Sky account (951885766260)
 #
 # What this file does
-#   Sets the main stack's variables for prod (see ../variables.tf for what each one means).
+#   Sets the main stack's variables for the prod environment in account 951885766260 "Sky is the Limit".
 #
 # Where it fits
-#   Passed with -var-file=envs/prod.tfvars by the pipeline (ci.yml, deploy.yml, destroy.yml) or by
-#   hand. Committed to git because it holds no secrets: secrets come from TF_VAR_* environment
-#   variables (GitHub environment secrets). prod is the deployed environment.
+#   Passed with -var-file=envs/sky-prod.tfvars by the pipeline or by hand. Committed to git because
+#   it holds no secrets: secrets come from TF_VAR_* environment variables. This will be the production
+#   target after dev is verified.
 #
 # Step by step
 #   1. Terraform loads the defaults in ../variables.tf.
@@ -21,10 +17,11 @@
 #
 # Key terms
 #   tfvars file: a list of name = value settings for Terraform variables.
+#   Sky account: AWS account ID 951885766260, using SSO profile "sky" for local access.
 #   model_id: the Bedrock model (Claude Haiku 4.5 inference profile). Changing it is a one-line edit.
 #   seed_data: load the demo orders after deploying. enable_budget: the optional cost alert (off).
 # =====================================================================================================
-account_id         = "438750401181" # OLD ACCOUNT - SUSPENDED
+account_id         = "951885766260"
 environment        = "prod"
 region             = "us-east-1"
 name_prefix        = "shopassist"
