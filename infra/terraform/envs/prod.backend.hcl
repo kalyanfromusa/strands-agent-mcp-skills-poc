@@ -1,19 +1,19 @@
 # =====================================================================================================
-# envs/sky-prod.backend.hcl: where Terraform keeps the state of the prod main stack in Sky account
+# envs/prod.backend.hcl: where Terraform keeps the state of the prod main stack in Sky account
 #
 # What this file does
-#   Names the S3 state bucket (created by ../bootstrap) and the state file main/sky-prod.tfstate in
+#   Names the S3 state bucket (created by ../bootstrap) and the state file main/prod.tfstate in
 #   account 951885766260 "Sky is the Limit".
 #
 # Where it fits
-#   Read by `terraform init -backend-config=envs/sky-prod.backend.hcl` (the pipeline runs this in every
+#   Read by `terraform init -backend-config=envs/prod.backend.hcl` (the pipeline runs this in every
 #   job; locally add -reconfigure to switch a folder between environments). prod will be used after
 #   dev is verified. No secrets in here.
 #
 # Step by step
-#   1. bucket/key/region: the state file s3://<bucket>/main/sky-prod.tfstate in us-east-1.
+#   1. bucket/key/region: the state file s3://<bucket>/main/prod.tfstate in us-east-1.
 #   2. encrypt: the state file is stored encrypted.
-#   3. use_lockfile: Terraform writes main/sky-prod.tfstate.tflock while it works, so two runs can't
+#   3. use_lockfile: Terraform writes main/prod.tfstate.tflock while it works, so two runs can't
 #      change the prod stack at the same time.
 #
 # Key terms
@@ -22,7 +22,7 @@
 #   Sky account: AWS account ID 951885766260, region us-east-1, SSO profile "sky".
 # =====================================================================================================
 bucket       = "shopassist-tfstate-951885766260-us-east-1"
-key          = "main/sky-prod.tfstate"
+key          = "main/prod.tfstate"
 region       = "us-east-1"
 encrypt      = true
 use_lockfile = true
