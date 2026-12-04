@@ -66,11 +66,7 @@ jobs:
     # TEMPORARY: Skip during migration until Sky account platform is deployed and GitHub vars updated.
     # Same-repo PRs only (forks can't get AWS credentials), and only once the plan role is configured.
     # After migration: remove the files check below to re-enable plan on all PRs.
-    if: |
-      github.event.pull_request.head.repo.full_name == github.repository && 
-      vars.AWS_PLAN_ROLE != '' &&
-      !contains(github.event.pull_request.title, 'Migrate') &&
-      !contains(github.head_ref, 'migrate')
+    if: github.event.pull_request.head.repo.full_name == github.repository && vars.AWS_PLAN_ROLE != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
