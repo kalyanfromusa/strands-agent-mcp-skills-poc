@@ -177,9 +177,9 @@ jobs:
         id: plan
         working-directory: infra/terraform
         run: |
-          terraform init -backend-config="envs/${TARGET_ENV}.backend.hcl" -no-color > init.log 2>&1 \
+          terraform init -backend-config="envs/sky-${TARGET_ENV}.backend.hcl" -no-color > init.log 2>&1 \
             || { grep -E "^(Error|│)" init.log | head -40; exit 1; }
-          terraform plan -lock=false -no-color -var-file="envs/${TARGET_ENV}.tfvars" -var "image_tag=${IMAGE_TAG}" \
+          terraform plan -lock=false -no-color -var-file="envs/sky-${TARGET_ENV}.tfvars" -var "image_tag=${IMAGE_TAG}" \
             -out=tfplan > plan.log 2>&1 || { grep -E "^(Error|│)" plan.log | head -40; exit 1; }
           terraform show -json tfplan > plan.json
           uv run --no-project python ../../scripts/tf_plan_summary.py --title "Plan for ${TARGET_ENV} @ ${IMAGE_TAG:0:12} (approve below)" \
@@ -303,9 +303,9 @@ jobs:
       - name: Re-plan and compare with the approved plan
         working-directory: infra/terraform
         run: |
-          terraform init -backend-config="envs/${TARGET_ENV}.backend.hcl" -no-color > init.log 2>&1 \
+          terraform init -backend-config="envs/sky-${TARGET_ENV}.backend.hcl" -no-color > init.log 2>&1 \
             || { grep -E "^(Error|│)" init.log | head -40; exit 1; }
-          terraform plan -no-color -var-file="envs/${TARGET_ENV}.tfvars" -var "image_tag=${IMAGE_TAG}" \
+          terraform plan -no-color -var-file="envs/sky-${TARGET_ENV}.tfvars" -var "image_tag=${IMAGE_TAG}" \
             -out=tfplan > plan.log 2>&1 || { grep -E "^(Error|│)" plan.log | head -40; exit 1; }
           now="$(terraform show -json tfplan | uv run --no-project python ../../scripts/tf_plan_summary.py --hash)"
           if [ "$now" != "$APPROVED_HASH" ]; then

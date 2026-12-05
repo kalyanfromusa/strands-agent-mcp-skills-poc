@@ -22,7 +22,7 @@
 #   Sky account: AWS account ID 951885766260, region us-east-1, SSO profile "sky".
 # =====================================================================================================
 bucket       = "shopassist-tfstate-951885766260-us-east-1"
-key          = "main/dev.tfstate"
+key          = "main/sky-dev.tfstate"
 region       = "us-east-1"
 encrypt      = true
 use_lockfile = true

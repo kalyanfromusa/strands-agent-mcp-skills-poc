@@ -71,9 +71,9 @@ read -r -p 'Type "destroy everything" to continue: ' answer
 for env in dev prod; do
   if aws s3api head-object --bucket "shopassist-tfstate-${account}-${REGION}" --key "main/${env}.tfstate" >/dev/null 2>&1; then
     echo "== destroying environment ${env}"
-    terraform -chdir="$TF" init -reconfigure -backend-config="envs/${env}.backend.hcl" -no-color >/dev/null
+    terraform -chdir="$TF" init -reconfigure -backend-config="envs/sky-${env}.backend.hcl" -no-color >/dev/null
     terraform -chdir="$TF" destroy -auto-approve -no-color \
-      -var-file="envs/${env}.tfvars" -var "image_tag=${ZERO_SHA}" | grep -E "Destroy complete|Error" || true
+      -var-file="envs/sky-${env}.tfvars" -var "image_tag=${ZERO_SHA}" | grep -E "Destroy complete|Error" || true
   else
     echo "== environment ${env}: no state file, nothing deployed"
   fi
