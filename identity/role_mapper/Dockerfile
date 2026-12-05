@@ -37,7 +37,8 @@
 FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.12-arm64
 # Step 1b: install the fixed rpm and sqlite packages (Trivy HIGH findings) that the base image lacks.
 # AL2023 locks an image to its release snapshot, so --releasever=latest is needed to see the fixes.
-# Remove this line once AWS ships a base image that already contains them.
+# OS_PATCH_DATE busts the GHA layer cache daily so newly published AL2023 fixes are picked up.
+ARG OS_PATCH_DATE=0
 RUN dnf upgrade -y --releasever=latest rpm rpm-libs sqlite-libs && dnf clean all
 
 # Step 2: the handler, flat in the task root.
