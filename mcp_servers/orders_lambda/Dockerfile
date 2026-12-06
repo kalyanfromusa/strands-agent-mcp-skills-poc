@@ -36,11 +36,11 @@
 
 # Step 1: the official Lambda Python 3.12 image for arm64 (AWS Graviton).
 FROM --platform=linux/arm64 public.ecr.aws/lambda/python:3.12-arm64
-# Step 1b: install the fixed rpm and sqlite packages (Trivy HIGH findings) that the base image lacks.
+# Step 1b: install the latest AL2023 security updates (Trivy HIGH findings) that the base image lacks.
 # AL2023 locks an image to its release snapshot, so --releasever=latest is needed to see the fixes.
 # OS_PATCH_DATE busts the GHA layer cache daily so newly published AL2023 fixes are picked up.
 ARG OS_PATCH_DATE=0
-RUN dnf upgrade -y --releasever=latest rpm rpm-libs sqlite-libs && dnf clean all
+RUN dnf upgrade -y --releasever=latest && dnf clean all
 
 # Step 2: the handler and the shared package, flat in the task root (import `common.store` works).
 COPY mcp_servers/orders_lambda/handler.py ${LAMBDA_TASK_ROOT}/
