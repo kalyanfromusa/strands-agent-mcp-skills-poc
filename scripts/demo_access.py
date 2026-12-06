@@ -189,7 +189,7 @@ def evaluate_viewer_return(result: dict[str, Any]) -> Outcome:
     if called:
         detail = "create_return WAS called"
     elif not explained:
-        detail = f"no permission explanation in reply: {response[:120]!r}"
+        detail = f"no permission explanation in reply: {response[:300]!r}"
     else:
         detail = f"no create_return; tools: {', '.join(tools) or '-'}"
     return Outcome("b", "bob: no return, permission explained", ok, WHY_SKILL, detail)
