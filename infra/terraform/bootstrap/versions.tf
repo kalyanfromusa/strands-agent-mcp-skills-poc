@@ -37,9 +37,10 @@ provider "aws" {
 
   default_tags {
     tags = {
-      project    = var.name_prefix
-      component  = "bootstrap"
-      managed-by = "terraform"
+      project     = var.name_prefix
+      component   = "bootstrap"
+      managed-by  = "terraform"
+      cost-center = "strands-poc"
     }
   }
 }

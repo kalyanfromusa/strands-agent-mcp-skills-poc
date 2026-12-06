@@ -37,6 +37,7 @@ provider "aws" {
       project     = var.name_prefix
       environment = var.environment
       managed-by  = "terraform"
+      cost-center = "strands-poc"
     }
   }
 }

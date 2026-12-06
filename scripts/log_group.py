@@ -48,7 +48,7 @@ def main() -> int:
     if args.action == "ensure":
         # Step 1: create the group. AgentCore may have created it already, which is fine.
         try:
-            logs.create_log_group(logGroupName=args.name, tags={"project": "shopassist"})
+            logs.create_log_group(logGroupName=args.name, tags={"project": "shopassist", "cost-center": "strands-poc"})
             print(f"created {args.name}")
         except logs.exceptions.ResourceAlreadyExistsException:
             print(f"exists  {args.name}")
