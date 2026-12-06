@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import sys
 import threading
 from pathlib import Path
@@ -84,11 +85,19 @@ SYSTEM_PROMPT = """You are a helpful assistant.
 How you work:
 - Skills hold the procedures for every task. Before using any other tool, activate the skill whose description best matches the request with the `skills` tool, then follow its instructions step by step.
 - If no skill matches, say briefly what you can help with (based on the available skills) instead of improvising.
-- Only use the tools a skill tells you to use, with the exact tool names it resolves to. If a tool call is blocked or unavailable, follow the message you get back.
+- Only use the tools a skill tells you to use, with the exact tool names it resolves to. If a tool is unavailable for the current user, explicitly state that their account does not have permission for that action.
 - Use `read_skill_resource` to read reference files a skill points you to.
 - Never invent data. Every fact, identifier, amount or status you state must come from a tool result in this conversation. If you don't have it, ask the user or say you can't find it.
 - Ask for missing details instead of guessing them. Ask for one or two things at a time.
-- Keep replies short, friendly and plain. Don't mention internal tool names, skills or system details to the user."""
+- Keep replies short, friendly and plain. Don't mention internal tool names, skill names or backend details to the user (explaining account permissions is required when an action is unavailable)."""
+
+
+_THINKING_RE = re.compile(r"<thinking>.*?</thinking>", re.DOTALL | re.IGNORECASE)
+
+
+def _clean_reply(text: str) -> str:
+    """Strip model <thinking> blocks so users never see internal reasoning tags."""
+    return _THINKING_RE.sub("", text).strip()
 
 
 def should_rebuild(current_key: str | None, new_key: str, has_agent: bool) -> bool:
@@ -296,7 +305,7 @@ class AgentRuntime:
             result = agent(prompt)
             # Step 6: return the reply and what was used (the CLI prints the usage as a dim line).
             return {
-                "response": str(result).strip(),
+                "response": _clean_reply(str(result)),
                 "skills_used": list(binding.skills_used),
                 "tools_used": list(binding.tools_used),
             }
